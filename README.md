@@ -1,0 +1,129 @@
+# Vectrex for EmuVR (Vectrex_EmuVR v1.0.0)
+
+A detailed GCE Vectrex for EmuVR 1.0.13:
+- the console, its controller, cartridge and overlay sheets as 3D objects;
+- the Vectrex_EMU emulator core;
+- the VectrexStereo mod.
+
+![The Vectrex console in a clean EmuVR 1.0.13 install](docs/img/vectrex_console.png)
+
+> Vectrex is a trademark of its owners. This project is not affiliated with or endorsed by GCE, Milton Bradley, Hasbro, Smith Engineering, EmuVR, MelonLoader or Libretro. Non-commercial. Users supply their own cartridge ROMs, labels and overlays and are responsible for having the right to use them. Third-party material will be removed on request.
+
+## Features
+- **The console:** a CAD-modelled Vectrex with a phosphor screen, curved tube glass and a glossy bezel.
+- **Vectrex_EMU:** the emulator core, with a soft VR brightness lift and an adjustable phosphor afterglow.
+- **3D Imager in VR:** each eye sees its own picture, the disc's spin-up and motor hum included.
+- **Overlay sheets** you can hold to the screen and take off, each with its scratches and its plastic glow.
+- **Controller bay:** a Vectrex taken from the list comes with its controller stored in the bay and plugged into port 1. The cable is laid on the shortest route.
+- **Wear and light:**
+  - worn plastic (scratches and smudges);
+  - reflection occlusion;
+  - lamp highlights with proper shadows;
+  - an optional live reflection in the screen glass.
+- **One settings page,** `UserData\VectrexStereo\look.txt`: every setting with its default, its range and its performance cost, plus a low-spec preset. See [docs/LOOK_KEYS.md](docs/LOOK_KEYS.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- **Last Human,** an arena shooter for the Vectrex by Hugo Bokhorst, with its overlay.
+
+## Download
+The release zip `Vectrex_EmuVR_v1.0.0.zip` is under **Releases**. The repository holds the source and the documentation; the zip holds the files to install.
+
+## What is included (in the zip)
+| path in EmuVR | what |
+|---|---|
+| `RetroArch\cores\vectrex_emu_libretro.dll` | the Vectrex_EMU emulator core (GPL-3.0) |
+| `RetroArch\system\vectrex_emu\bios.bin` | the Vectrex BIOS with Mine Storm (8 KB). Smith Engineering allows it to be copied freely for non-commercial use. |
+| `Mods\VectrexStereo.dll` | the mod (GPL-3.0; needs MelonLoader). Source: [`mod/`](mod/) |
+| `UserData\VectrexStereo\` | the mod's data: two asset bundles (shaders GPL-3.0, wear textures CC BY-NC 4.0), vxreflocc.bin, the 3D Imager motor sound, and look.txt (installed only when you do not have one yet) |
+| `Custom\UGC\` | the console, controller, cartridge and overlay-sheet models, and nine cartridge stands (CC BY-NC 4.0) |
+| `Games\Vectrex\Last Human.bin` | Last Human, (c) Hugo Bokhorst, included with the author's permission; redistribution only as part of this package. Its high scores and calibration are kept in `RetroArch\saves\Last Human.bin.ds2431`. |
+| `Games\Vectrex Overlay\Last Human.bin` | its overlay (a PNG picture), the one example overlay |
+| `Custom\Labels\Vectrex Overlay\Last Human.png` | the same picture as the overlay's label (EmuVR needs it, see below) |
+
+## What you supply yourself (not included)
+- **Other game ROMs** (`.bin` / `.vec`) in `<EmuVR>\Games\Vectrex\`.
+- **Overlays:**
+  - a PNG picture per game, renamed to the game's name with `.bin`, in `<EmuVR>\Games\Vectrex Overlay\`. For example, `Mine Storm.bin` is the overlay for `Games\Vectrex\Mine Storm.bin`;
+  - **and** the same PNG as its label: `<EmuVR>\Custom\Labels\Vectrex Overlay\Mine Storm.png`. Without the label EmuVR does not hand the overlay out.
+- **Cartridge labels** (optional): PNGs named after the games, in `<EmuVR>\Custom\Labels\Vectrex\`.
+- **Optional, for PiTrex programs and the vector movies:** Malban's PiTrex SD card (vide.malban.de), unpacked into `<EmuVR>\RetroArch\system\vectrex_emu\pitrex\`.
+
+## Where to get the rest
+- **EmuVR 1.0.13:** your own copy, started once with Game Scanner so that RetroArch is downloaded.
+- **MelonLoader 0.6.1** from the official page (the installer does not install it): https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.1. Install it for `EmuVR.exe`, start EmuVR once, close it.
+
+## Install
+1. Unpack the zip into a folder of its own (not into the EmuVR folder). Close EmuVR and Game Scanner.
+2. Run `install.bat` from that folder.
+   - It finds your EmuVR folder: the folder you start it from, the folder the package is in, or it asks you.
+   - It checks EmuVR 1.0.13, MelonLoader and RetroArch, and shows what it will do.
+   - You can also name the folder: `install.bat "D:\EmuVR"`.
+3. It backs up every file it replaces into `<EmuVR>\Backup_Vectrex_EmuVR_<date>\` before copying. These are never touched:
+   - your look.txt, your own BIOS, games and labels (an existing Last Human.bin, label or bios.bin is kept);
+   - settings.ini, RetroArch's settings and the registry.
+4. For the Vectrex media it adds only what is missing. All of it is backed up and undone by `uninstall.bat`:
+   - `Game Scanner\custom_media.txt` gets the lines `Vectrex = "vectrex_emu_libretro|vecx_libretro"` and `Vectrex Overlay = "vectrex_emu_libretro"`, so Game Scanner offers this core for Vectrex games and knows the "Vectrex Overlay" media;
+   - `Games\Vectrex\emuvr_core.txt` and `Games\Vectrex Overlay\emuvr_core.txt` (the media and core of the two folders), only if these files do not exist yet.
+
+   To skip this step: `powershell -ExecutionPolicy Bypass -File install.ps1 -NoMediaConfig`.
+5. Put your games and overlays in place and run Game Scanner. Check that the Vectrex folder uses the core `vectrex_emu_libretro` and the overlay folder the media "Vectrex Overlay".
+6. Start EmuVR. Take "Vectrex" from the systems list: its controller comes stored in the bay and plugged in. Insert a cartridge and switch the console on with its power switch; hold an overlay to the screen to put it on.
+
+## Cartridge stands (optional)
+
+Nine stands for Vectrex cartridges: the carts stand in rows that rise like stadium seating, so every label stays visible.
+
+- Sizes, carts across x rows (number of carts): 5x5 (25), 6x6 (36), 6x8 (48), 8x6 (48), 7x7 (49), 10x5 (50), 8x8 (64), 9x9 (81), 10x10 (100).
+- They are optional: take one from EmuVR's UGC list when you want it; nothing else needs them. `uninstall.bat` removes the ones the install added, like the rest.
+- Play note: lower a cart into its pocket nearly straight. Held at a slant it rests on the rim or is pushed out.
+
+## Settings
+- `<EmuVR>\UserData\VectrexStereo\look.txt` lists every setting of the mod with its default, what it does and what it costs. Edit it with Notepad while EmuVR runs; most changes apply within a second.
+- Emulator settings (3D Imager mode, picture size, sound) are the core's options in RetroArch's Quick Menu > Options.
+
+## Uninstall
+Close EmuVR and run `uninstall.bat` (or `uninstall.bat "D:\EmuVR"`). It:
+- puts back every file the install replaced;
+- removes every file it added (a file you changed since, such as your edited look.txt, is kept and listed);
+- removes the backup folder.
+
+## Troubleshooting
+- **install.bat refuses after unpacking into the EmuVR folder, or EmuVR's README.TXT was overwritten:** unpack the zip into a folder of its own, then run `install.bat` there: it finds your EmuVR folder or asks for it. If an older package version overwrote EmuVR's `README.TXT`, take it from your EmuVR download again.
+- **install.bat says MelonLoader is missing, or the wrong version:** install MelonLoader 0.6.1 from https://github.com/LavaGang/MelonLoader/releases/tag/v0.6.1 into the EmuVR folder (the game: `EmuVR.exe`). Start EmuVR once, close it, and run `install.bat` again. The installer accepts 0.6.x only (0.6.1 is the tested one).
+- **install.bat says RetroArch is not there yet:** a new EmuVR has an empty RetroArch folder. Start `Game Scanner\Game Scanner.exe` once so it downloads RetroArch, close it, and run `install.bat` again.
+- **install.bat closes at once, or says running scripts is disabled:** Windows blocks files that came from the internet.
+  - Before unpacking, right-click the zip > Properties > tick "Unblock" > OK, then unpack again.
+  - Or, in PowerShell in the unpacked folder: `Get-ChildItem -Recurse | Unblock-File`.
+  - Always start `install.bat` / `uninstall.bat`, not `install.ps1`: they run it with the right settings.
+- **The console shows no picture:**
+  - Switch it on with its power switch: after a room loads, consoles are off.
+  - In Game Scanner the Vectrex folder must use the core `vectrex_emu_libretro` (not `vecx_libretro`); scan again.
+  - `RetroArch\system\vectrex_emu\bios.bin` must be there (the install adds it if you had none).
+  - `RetroArch\cores\vectrex_emu_libretro.dll` must be there (run `install.bat` again if it is not).
+- **An overlay does not show:**
+  - It needs its label too: the same PNG as `Custom\Labels\Vectrex Overlay\<name>.png`.
+  - The overlay's name must be the game's: `Games\Vectrex Overlay\Mine Storm.bin` goes with `Games\Vectrex\Mine Storm.bin`.
+  - Run Game Scanner after adding overlays; the "Vectrex Overlay" folder must have the media "Vectrex Overlay".
+- **3D Imager games:**
+  - The 3D Imager works in VR with the core option "3D Imager" at "vr side by side" (the default; RetroArch's Quick Menu > Options).
+  - The picture stays dark for a moment while the goggles spin up (look.txt `spinupdark`).
+  - 3D Imager games alone: the glow round the lines with look.txt `imagerglow`, the afterglow (trail) with `imagertrail` and `imagertraillen`.
+  - After a 3D Imager game stops, the disc coasts down like a flywheel and stops after look.txt `motorspindown` seconds (12): the hum keeps its pitch, while its once-a-turn swell slows and fades.
+  - Before the motor starts (the BIOS intro), one eye sees the picture through the standing disc, in the colour where the disc stopped: random at a console's first power-on, then where its last spin-down left it (look.txt `imagerstart`).
+- **It runs slowly:** use the low-spec preset in `UserData\VectrexStereo\look.txt` (its PERFORMANCE section) and keep `liverefl=0`. See [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- **Uninstall:** close EmuVR and run `uninstall.bat`; see Uninstall above.
+- **Logs:**
+  - The mod writes to `<EmuVR>\MelonLoader\Latest.log` (lines starting with `[VectrexStereo]`).
+  - EmuVR's own log is `%USERPROFILE%\AppData\LocalLow\EmuVR\EmuVR\output_log.txt`.
+  - The installer prints everything it does in its window and keeps a list of its changes in `<EmuVR>\Backup_Vectrex_EmuVR_<date>\MANIFEST.txt`.
+
+## Source and building
+| part | source | licence |
+|---|---|---|
+| the mod `VectrexStereo.dll` | [`mod/src/`](mod/src/); build: [`mod/BUILD.md`](mod/BUILD.md). https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.0/mod | GPL-3.0 |
+| the shaders of the two bundles (source here, compiled in the bundles) | [`mod/shaders/`](mod/shaders/) | GPL-3.0 (VxDeferredShading also Unity's MIT licence) |
+| the core `vectrex_emu_libretro.dll` (EmuVR build 0.43) | https://github.com/hugonl31/Vectrex_EMU/tree/v1.9.9 plus [`core/`](core/) (the 0.43 patch, until the next Vectrex_EMU release) | GPL-3.0 |
+| models (UGCs, the cartridge stands included) and their textures, the wear textures in vectrexwear.bundle, vxreflocc.bin, the motor sound, look.txt | (made in CAD; the files are in the release) | CC BY-NC 4.0 |
+
+## Licences
+- [`LICENSE`](LICENSE): the GNU GPL v3, for the mod, its shaders (source in `mod/shaders`, compiled in the two bundles) and the core. The core's own copy is in [`licenses/Vectrex_EMU_LICENSE.md`](licenses/Vectrex_EMU_LICENSE.md). The modified Unity built-in shader VxDeferredShading also carries Unity's MIT licence: [`licenses/Unity-BuiltinShaders-license.txt`](licenses/Unity-BuiltinShaders-license.txt).
+- [`LICENSE-ASSETS`](LICENSE-ASSETS): CC BY-NC 4.0, for the models and their textures, the wear textures inside vectrexwear.bundle, vxreflocc.bin, the motor sound and look.txt. Not the shaders: they are GPL-3.0.
+- [`THIRD_PARTY_NOTICES`](THIRD_PARTY_NOTICES): credits, third-party licences, trademarks.

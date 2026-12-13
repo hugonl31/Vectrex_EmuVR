@@ -1,0 +1,93 @@
+Vectrex for EmuVR (Vectrex_EmuVR v1.0.0) - THIRD-PARTY NOTICES AND CREDITS
+==========================================================================
+
+TRADEMARKS
+  Vectrex is a trademark of its owners. VECTREX, GCE, Milton Bradley and the MB logo appear on the models'
+  printed labels (the console's name strip and rating plate, the controller's top). This project is not affiliated
+  with or endorsed by GCE, Milton Bradley, Hasbro, Smith Engineering, EmuVR, MelonLoader or Libretro.
+  Third-party material will be removed on request.
+
+THE VECTREX BIOS  (RetroArch\system\vectrex_emu\bios.bin, 8192 bytes, md5 ab082fa8c8e632dd68589a8c7741388f)
+  The Vectrex BIOS (with Mine Storm): Smith Engineering allows it to be copied freely for non-commercial use.
+
+THE VECTREX_EMU CORE  (RetroArch\cores\vectrex_emu_libretro.dll)
+  Vectrex_EMU core (EmuVR build 0.41) (c) 2026 Hugo Bokhorst, GPL-3.0, source: https://github.com/hugonl31/Vectrex_EMU/tree/v1.9.9
+  Free software under the GNU General Public License v3 (LICENSE.txt; the project's own copy:
+  licenses\Vectrex_EMU_LICENSE.md), the license of the vecx emulator it is built on.
+  Credits (from Vectrex_EMU's "Credits and license"):
+  * vecx - the original emulator core.
+  * MAME - the SP0256 synthesizer is ported from MAME's sp0256.cpp (BSD-3-Clause, Joseph Zbiciak and Tim Lindner);
+    the 3D Imager's motor and disc follow MAME's model and numbers (Mathis Rosenhauer, BSD-3-Clause). Notice below.
+  * The MiSTer Vectrex core (Dar, Sorgelig, alanswx, Videodr0me) - the DAC sound mix, the power-on seed, the VecVoice
+    link and the speech level (Sorgelig's audio compressor table) follow it.
+  * Malban - the analog delays measured for VIDE.
+  * stb_truetype and stb_image by Sean Barrett (public domain / MIT) - drawing titles, reading pictures.
+  * Archivo Black, (c) 2017 The Archivo Black Project Authors, SIL Open Font License 1.1 - a subset is built into
+    the core (its generated game-list pictures) (licenses\OFL-ArchivoBlack.txt).
+  * libretro.h - the libretro API header, (c) 2010-2018 The RetroArch team, under its own licence statement (below).
+  * The SP0256-AL2 speech ROM is (c) Microchip Technology Inc. and is NOT included.
+
+  BSD-3-Clause notice (MAME: sp0256.cpp - Copyright (c) Joseph Zbiciak, Tim Lindner; the 3D Imager model -
+  Copyright (c) Mathis Rosenhauer):
+    Redistribution and use in source and binary forms, with or without modification, are permitted provided that
+    the following conditions are met:
+    1. Redistributions of source code must retain the above copyright notice, this list of conditions and the
+       following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the
+       following disclaimer in the documentation and/or other materials provided with the distribution.
+    3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or
+       promote products derived from this software without specific prior written permission.
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+    WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+    PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+    DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+    PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+    CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR
+    OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+  libretro.h licence statement (Copyright (C) 2010-2018 The RetroArch team; applies only to libretro.h):
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+    documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+    to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial portions
+    of the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+    THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+    CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+    DEALINGS IN THE SOFTWARE.
+
+THE VECTREXSTEREO MOD  (Mods\VectrexStereo.dll) AND ITS SHADERS  (compiled in UserData\VectrexStereo\*.bundle)
+  By Hugo Bokhorst, GNU GPL v3 (LICENSE.txt). Uses MelonLoader and Harmony at run time (not included).
+  Source: https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.0/mod (the shaders: mod/shaders). Several shaders and
+  parts of the mod are ported from the author's Vectrex_EMU renderer (GPL-3.0).
+  VxDeferredShading (in vectrexwear.bundle) is a modified copy of Unity 2018.4's built-in shader
+  Internal-DeferredShading: "Unity built-in shader source. Copyright (c) 2016 Unity Technologies. MIT license".
+  Unity's licence text: licenses\Unity-BuiltinShaders-license.txt, verbatim from license.txt in Unity's
+  builtin_shaders-2018.4.12f1.zip (https://download.unity3d.com/download_unity/59ddc4c59b4f/builtin_shaders-2018.4.12f1.zip).
+
+THE MODELS AND THEIR DATA  (Custom\UGC\; in UserData\VectrexStereo\: the wear textures, vxreflocc.bin, the motor sound, look.txt)
+  By Hugo Bokhorst, CC BY-NC 4.0 (LICENSE-ASSETS.txt) - not the shaders (GPL-3.0, above). Fonts rasterised into the label textures (no font file is
+  shipped): Arial / Arial Bold, Courier New Bold, Segoe UI Symbol (Microsoft), Liberation Sans Narrow (Liberation fonts).
+  Origins:
+  - Procedural (made by the project's scripts): all 36 wear textures in vectrexwear.bundle, the grain textures,
+    vxreflocc.bin (computed from the project's own CAD), the glass-edge mask inside the mod, the 3D Imager motor
+    sound (synthesized noise through a filter fitted to measured levels of real goggles; no recorded samples).
+  - vectrexstereo.bundle holds shaders only (GPL-3.0, see the mod above).
+  - Label artwork re-drawn by the author from his own Vectrex: the name strip, rating plate, VORSICHT sticker and
+    CAUTION text carry GCE's / Milton Bradley's wording and the VECTREX and MB marks (trademarks, see above).
+  - The controller's printed top and the cartridge shell textures come from the author's 2022 Vectrex model.
+  - The cartridge and overlay-sheet models' preview pictures (thumbnails) show GCE's Mine Storm label and overlay art.
+
+LAST HUMAN  (Games\Vectrex\Last Human.bin, 65536 bytes, md5 336c3572d42db9fc8b287496f3cbf930;
+            its overlay Games\Vectrex Overlay\Last Human.bin and its label Custom\Labels\Vectrex Overlay\Last Human.png -
+            the same PNG, the author's own design)
+  Last Human - an arena shooter for the Vectrex (64 KB, two arenas, 70 levels). (c) Hugo Bokhorst, included with the
+  author's permission; redistribution only as part of this package. https://github.com/hugonl31/Last_Human
+
+NOT INCLUDED, REQUIRED
+  EmuVR 1.0.13 (your own copy), MelonLoader 0.6.x (https://github.com/LavaGang/MelonLoader, Apache-2.0),
+  RetroArch (downloaded by EmuVR's Game Scanner).
+NOT INCLUDED, SUPPLIED BY THE USER
+  Cartridge ROMs, overlay artwork, cartridge labels; optionally Malban's PiTrex SD card (vide.malban.de).

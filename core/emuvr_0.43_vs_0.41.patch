@@ -1,0 +1,196 @@
+diff --git a/libretro/gpu_phos.c b/libretro/gpu_phos.c
+index 4231019..7c5973a 100644
+--- a/libretro/gpu_phos.c
++++ b/libretro/gpu_phos.c
+@@ -40,6 +40,11 @@ static int ph_model (void) { static int rm = -2; if (rm == -2) { const char *z =
+ static GLuint ph_beam, ph_sat, ph_L, ph_H; static float *ph_hbuf; static size_t ph_hbufn;   /* (the beam on the phosphor: the light image, the glass's glow) */
+ static GLuint ph_beamc; static float *ph_cbuf; static size_t ph_cbufn; static int ph_chain = -1;   /* (the pieces as chains: PH_FS_CH) */
+ static int ph_pw, ph_ph, ph_fw, ph_fh; static float ph_ps_made = -1; static int ph_lh_made = -1, ph_hdr_made = -1;
++#ifdef VX_EMUVR
++static int ph_im_hi;                            /* (0.43: ph_P in half floats - a 3D Imager game with an imager key below 1: its faint glass glow and
++                                                   afterglow kept unrounded until the VR brightness's soft lift, no 8-bit step x 4 (QA T1265 G1); keys 1,
++                                                   2D games: RGBA8, as 0.41) */
++#endif
+ float vx_hdr_ee = 1.4f, vx_hdr_eq = 0.31f, vx_hdr_ec = 6.0f, vx_hdr_vs = 0.25f, vx_hdr_vss = 0.15f, vx_hdr_dk = 0.1f, vx_hdr_dx = 2.5f, vx_hdr_lt = 0.3f, vx_hdr_sn = 6.0f, vx_hdr_gb = 1.3f, vx_hdr_hb = 2.75f, vx_hdr_hw = 1.0f, vx_hdr_dw = 1.6f;   /* (the apps: the dots' spot 1.6x wide, their halo x2.75 - the owner: x14 too much, as build 134 + 10 %) */   /* (SDR Vectrex: the dots' glow x2.5, their spot x1.6 wide (the photo: 1.2-1.6x the line's width at white) - at white as the lines, their glare tells them) */   /* (SDR: the lines 0.64 of white, the fat ones clipping at white - the owner, 2026-11-21: the grid too dim at 0.08) */   /* (dx: the dots above the lines, HDR; lt: the lines up to this share of the peak - the rest
+                                                   the dots' room: 3.6x a line at every intensity, the owner: the dots not bright enough next to the lines) */   /* (vss: the Vectrex look on an SDR screen -
+                                                   the lines lower, the slow ones and the dots up to white) */       /* (HDR, the Vectrex look: a line this slow (cycles a game px: Test Cartridge Rev. 4's grid) as
+@@ -209,9 +214,19 @@ static const char *PH_FS_SAT =
+ 	"  vec3 v = pow(k * l, vec3(1.0 / 2.2)); float m = max(v.r, max(v.g, v.b)) * gs;\n"   /* (the faint light - the lines' skirts, the glass's glow -
+ 	                                              in the glow's tint, the bright core in the tube's white: vecrender.py SAT_SHADER cold()) */
+ 	"  fragc = vec4(v * mix(tintg, tint, smoothstep(0.35, 0.9, m)), age); }\n";   /* (alpha: the light's age, s - PH_FS_UPD) */
++/* (0.42, EmuVR: the afterglow's share as shown - itk, set by ph_frame: imagertrail in a 3D Imager game, else 1 (x 1.0 exact: the
++ *  picture as before). The other flavours: the very shaders as before) */
++#ifdef VX_EMUVR
++#define PH_ITK_U "uniform float itk;\n"
++#define PH_ITK "gl * itk"
++#else
++#define PH_ITK_U ""
++#define PH_ITK "gl"
++#endif
+ static const char *PH_FS_UPD =                  /* (the CPU's band loop: the afterglow's two parts, one refresh on) */
+ 	"vec3 lift(vec3 g) { return g * (1.0 + 3.0 / (1.0 + g * 1.6 / 0.00625)); }\n"   /* (the afterglow's faint end lifted, everywhere: on black
+ 	                                              as it looked through an overlay - measured, the owner 2026-11-19) */
++	PH_ITK_U
+ 	"uniform sampler2D fc, fp, g1t, g2t; uniform float a1, a2, t1, t2, dtv, usea, fak, kd1, kd2, acap, pex, exs, bsr, lg; uniform int after, hp, rlm; uniform vec2 gs;\n"
+ 	"layout(location = 0) out vec4 o1; layout(location = 1) out vec4 o2; layout(location = 2) out vec4 os;\n"
+ 	/* (hp - the beam on the phosphor: what is left of a light after a newer one took part of it, in the old light's own colour - the
+@@ -259,15 +274,16 @@ static const char *PH_FS_UPD =                  /* (the CPU's band loop: the aft
+ 	"  bool on = any(greaterThan(g1 + g2, vec3(0.0))); vec3 gl = LIFT(g1 + g2);\n"
+ 	"  o1 = vec4(g1, on && rlm != 0 ? sl : 0.0); o2 = vec4(g2, on && rlm != 0 ? ts : 0.0);\n"
+ 	/* (rlm: the afterglow added to the lit light as light - as screen values a faint trail beside a line came up to 3 x its own light) */
+-	"  os = vec4(rlm != 0 ? pow(pow(max(fs, 0.0), vec3(2.2)) + pow(max(gl, 0.0), vec3(2.2)), vec3(1.0 / 2.2)) : fs + gl, fa); }\n";   /* (HDR: the light above white is the spot's own,
++	"  os = vec4(rlm != 0 ? pow(pow(max(fs, 0.0), vec3(2.2)) + pow(max(" PH_ITK ", 0.0), vec3(2.2)), vec3(1.0 / 2.2)) : fs + " PH_ITK ", fa); }\n";   /* (HDR: the light above white is the spot's own,
+ 	                                              no trail of it - that trail, up to 8x the ordinary one, gave Last Human's ship a long bright tail) */
+ static const char *PH_FS_COMP =                 /* (Medium, Low, Basic: the phosphor smaller - what it shows, at full size) */
+ 	"vec3 lift(vec3 g) { return g * (1.0 + 3.0 / (1.0 + g * 1.6 / 0.00625)); }\n"   /* (the afterglow's faint end lifted, everywhere: on black
+ 	                                              as it looked through an overlay - measured, the owner 2026-11-19) */
++	PH_ITK_U
+ 	"uniform sampler2D fc, g1t, g2t; uniform int after, rlm; uniform vec2 sz; uniform float fak; out vec4 fragc;\n"
+ 	"void main() { vec2 uv = gl_FragCoord.xy / sz; vec3 o = txb(fc, uv).rgb;\n"
+ 	"  float a = txb(fc, uv).a * fak;\n"
+-	"  if (after != 0) { vec3 gl = LIFT(txb(g1t, uv).rgb + txb(g2t, uv).rgb); o = rlm != 0 ? pow(pow(max(o, 0.0), vec3(2.2)) + pow(max(gl, 0.0), vec3(2.2)), vec3(1.0 / 2.2)) : o + gl; }\n"
++	"  if (after != 0) { vec3 gl = LIFT(txb(g1t, uv).rgb + txb(g2t, uv).rgb); o = rlm != 0 ? pow(pow(max(o, 0.0), vec3(2.2)) + pow(max(" PH_ITK ", 0.0), vec3(2.2)), vec3(1.0 / 2.2)) : o + " PH_ITK "; }\n"
+ 	"  fragc = vec4(o, a); }\n";
+ /* (PH_FS_UPD / PH_FS_COMP's afterglow as shown: LIFT. Off - the very code as before; on - the faint afterglow lifted, the bright one
+  *  kept: x fl with no light, ~x1 well above fg0 (1 + (fl - 1) fg0 / (fg0 + y)), by its luminance - all channels alike, its colour
+@@ -487,6 +503,9 @@ static void ph_size (void)
+ 	if (ph_beam && ph_sat) { ph_L = ph_tex (ph_fw, ph_fh, GL_RGBA16F, GL_RGBA, GL_FLOAT, GL_NEAREST, NULL); ph_H = ph_tex (ph_gw, ph_gh, GL_RGBA16F, GL_RGBA, GL_FLOAT, GL_LINEAR, NULL); }
+ 	ph_P = (vx_hdr_peak > 1.0f || vx_hdr_lift > 1.5f) ? ph_tex (FW, FH, GL_RGBA16F, GL_RGBA, GL_FLOAT, GL_LINEAR, NULL)   /* (HDR: room above white) */
+ 	                          : ph_tex (FW, FH, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, GL_LINEAR, NULL); ph_hdr_made = vx_hdr_peak > 1.0f || vx_hdr_lift > 1.5f;
++#ifdef VX_EMUVR
++	ph_im_hi = 0;
++#endif
+ 	ph_made = 1; ph_w = FW; ph_h = FH;
+ 	glClearColor_ (0, 0, 0, 0);
+ 	GLuint all[7] = { ph_F[0], ph_F[1], ph_G1[0], ph_G1[1], ph_G2[0], ph_G2[1], ph_S };
+@@ -596,6 +615,13 @@ static int ph_frame (int npl, double dt, int glow, int after, int shot)
+ 	ph_prof_begin (); PHQ (0);
+ 	if (vx_gprof_now) ph_t0 = vt_wall ();
+ 	if (FW != ph_w || FH != ph_h || !ph_made || fx_ps != ph_ps_made || fx_lh != ph_lh_made || (vx_hdr_peak > 1.0f || vx_hdr_lift > 1.5f) != ph_hdr_made) { ph_size (); if (!ph_ok) return 0; }
++#ifdef VX_EMUVR
++	{ extern int vt_imager; const int hi = !ph_hdr_made && vt_imager && (vx_im_trail < 1.0f || vx_im_glow < 1.0f || vx_im_len < 1.0f);
++	  if (hi != ph_im_hi) {                          /* (0.43: only ph_P made anew - the afterglow kept; the framebuffers named by it out first) */
++		ph_fb_flush (); glDeleteTextures_ (1, &ph_P);
++		ph_P = hi ? ph_tex (FW, FH, GL_RGBA16F, GL_RGBA, GL_FLOAT, GL_LINEAR, NULL) : ph_tex (FW, FH, GL_RGBA8, GL_RGBA, GL_UNSIGNED_BYTE, GL_LINEAR, NULL);
++		ph_im_hi = hi; fprintf (stderr, "[vectrex_emu] 3D Imager: the picture in %s\n", hi ? "half floats (an imager key below 1: the faint light unrounded until the VR soft lift)" : "8 bits (as 0.41)"); } }
++#endif
+ 	const int scaled = ph_pw != FW || ph_ph != FH || ph_fw != FW; const float ls = (float) ph_fw / FW;   /* (the lines' scale: Basic) */
+ 	const int cur = ph_i, prv = ph_i ^ 1; ph_i ^= 1;
+ 	const int ex_mode = ph_ex_mode, ex_n = ph_ex_mode ? ph_ex_n : 0, ntot = npl + ex_n; ph_ex_mode = ph_ex_n = 0;
+@@ -669,7 +695,12 @@ static int ph_frame (int npl, double dt, int glow, int after, int shot)
+ 		  glBindVertexArray_ (g_vao); ph_target (dstF, 0, 0, ph_fw, ph_fh); glUseProgram_ (ph_sat);
+ 		  ph_bind (ph_sat, "lt", 0, ph_L); ph_bind (ph_sat, "ht", 1, ph_H);
+ 		  PU1F (ph_sat, "k", (float) (BT_EXPO * BT_SPOT / pow (OV_LINE_GAIN, 2.2) * pow (look_gain (), 2.2)));
+-		  PU1F (ph_sat, "hk", (float) pow (look_gain (), -2.2));   /* (Medium, Bright: the glass's glow as the Vectrex look's - only the lines lifted, the owner 2026-11-27) */   /* (Bright, Medium: the tube's light lifted here - all that comes of it with it) */   /* (the PC's screen value / OV_LINE_GAIN: the scale the phosphor and the sheet work in) */
++#ifdef VX_EMUVR
++		  { extern int vt_imager; PU1F (ph_sat, "hk", (float) pow (look_gain (), -2.2) * (vt_imager ? powf (vx_im_glow, 2.2f) : 1.0f)); }   /* (0.42: imagerglow - the glass's glow
++		                                              in a 3D Imager game, its light x k^2.2) */
++#else
++		  PU1F (ph_sat, "hk", (float) pow (look_gain (), -2.2));
++#endif   /* (Medium, Bright: the glass's glow as the Vectrex look's - only the lines lifted, the owner 2026-11-27) */   /* (Bright, Medium: the tube's light lifted here - all that comes of it with it) */   /* (the PC's screen value / OV_LINE_GAIN: the scale the phosphor and the sheet work in) */
+ 		  glUniform3f_ (ph_ul (ph_sat, "tint"), tn[0] / mx, tn[1] / mx, tn[2] / mx);
+ 		  { /* (the glow bluer than the core - the owner, 2026-11-22: next to the tube the phone's vectors looked greenish; BT_GLOW x the tube's white) */
+ 		    static float gt[3] = { BT_GLOW_R, BT_GLOW_G, 1.0f }; static int rd; if (!rd) { rd = 1; const char *z = getenv ("VX_GLOWTINT"); if (z) sscanf (z, "%f,%f,%f", &gt[0], &gt[1], &gt[2]); }
+@@ -705,7 +736,13 @@ static int ph_frame (int npl, double dt, int glow, int after, int shot)
+ 	/* the phosphor: the afterglow's parts (into the other pair), what it shows */
+ 	{ extern float vx_trail_mul; const float tk = (ov && ov_on && !sheet_file ? opt_trail_k : opt_trail_k0) * vx_trail_mul;
+ 	  /* (the afterglow's two parts - vecrender.py PHOS_A, on every system) */
++#ifdef VX_EMUVR
++	  extern int vt_imager; const float im_t = vt_imager ? vx_im_trail : 1.0f, im_l = vt_imager ? fmaxf (vx_im_len, 1e-3f) : 1.0f;   /* (0.42: imagertrail,
++	                                              imagertraillen - a 3D Imager game's; 1: as before) */
++	  const float a1 = PHOS_A1 * tk, a2 = PHOS_A2 * tk, ta1 = PHOS_T1 * opt_trail * im_l, ta2 = PHOS_T2 * opt_trail * im_l;
++#else
+ 	  const float a1 = PHOS_A1 * tk, a2 = PHOS_A2 * tk, ta1 = PHOS_T1 * opt_trail, ta2 = PHOS_T2 * opt_trail;
++#endif
+ 	  const float kd1 = expf (-(float) dt / ta1), kd2 = expf (-(float) dt / ta2);
+ 	  /* (the faint afterglow lift: its own programs, only while it is on - its knee a share of the afterglow's brightest, acap: the same
+ 	   *  trails lifted in every look and with HDR) */
+@@ -732,9 +769,15 @@ static int ph_frame (int npl, double dt, int glow, int after, int shot)
+ 	  PU1F (pu, "kd1", kd1); PU1F (pu, "kd2", kd2); PU1I (pu, "after", after);
+ 	  { ph_rlm = ph_model (); PU1I (pu, "rlm", ph_rlm); PU1F (pu, "exs", ex_n ? 1.0f : 0.0f); PU1F (pu, "bsr", AG_WIDE * 1.41421f * 134.0f * (float) ph_ph / (float) SHEET_H); }
+ 	  if (pu != ph_upd) { PU1F (pu, "fl", vx_trail_faint); PU1F (pu, "fg0", fg0); }
++#ifdef VX_EMUVR
++	  PU1F (pu, "itk", im_t);
++#endif
+ 	  glDrawArrays_ (GL_TRIANGLES, 0, 3);
+ 	  if (scaled) { ph_target (ph_S, 0, 0, FW, FH); glUseProgram_ (pc);
+ 		ph_bind (pc, "fc", 0, ph_F[cur]); ph_bind (pc, "g1t", 1, ph_G1[cur]); ph_bind (pc, "g2t", 2, ph_G2[cur]);
++#ifdef VX_EMUVR
++		PU1F (pc, "itk", im_t);
++#endif
+ 		PU1I (pc, "after", after); PU1I (pc, "rlm", ph_rlm); PU1F (pc, "fak", beam ? 0.0f : 1.0f); if (pc != ph_comp) { PU1F (pc, "fl", vx_trail_faint); PU1F (pc, "fg0", fg0); } glUniform2f_ (ph_ul (pc, "sz"), (float) FW, (float) FH); glDrawArrays_ (GL_TRIANGLES, 0, 3); } }
+ 	PHQ (4); PHT (1);
+ 	/* the glow: down, across, up and down (glow_blur's Gaussian) */
+diff --git a/libretro/libretro_vx.c b/libretro/libretro_vx.c
+index b44c632..e8ab15a 100644
+--- a/libretro/libretro_vx.c
++++ b/libretro/libretro_vx.c
+@@ -294,6 +294,16 @@ static float vx_vr_k = 1.0f; static int g_u_vrk = -1;   /* (EmuVR: VR brightness
+ static float lt_vrlift = -1.0f, lt_trail = -1.0f, opt_vr_k_opt = 1.0f, opt_trail_k_opt = 1.0f;   /* (look.txt's: -1 not set) */
+ #ifdef VX_EMUVR
+ static void lt_apply (void);
++/* (0.42, the owner's VR note O593: a 3D Imager game's bloom too strong, its trail too long and too bright. look.txt's imagertrail,
++ *  imagerglow, imagertraillen (0 - 1) act in 3D Imager games only - the light lit this refresh untouched, 2D games as before:
++ *  imagertrail - the afterglow's share in the picture as seen (its light x k^2.2; 0 none), imagerglow - the glass's glow round the
++ *  lines (its light x k^2.2; 0 none), imagertraillen - the afterglow's two times x k (1 as before). Not set or out of range: 1 - the
++ *  picture as 0.41's (the mod v2w8l writes all three; an older mod with its own ImagerClean pass gets nothing twice)) */
++#define IM_TRAIL_DEF 1.0f
++#define IM_GLOW_DEF 1.0f
++#define IM_LEN_DEF 1.0f
++static float lt_imtrail = -1.0f, lt_imglow = -1.0f, lt_imlen = -1.0f;   /* (look.txt's: -1 not set) */
++static float vx_im_trail = IM_TRAIL_DEF, vx_im_glow = IM_GLOW_DEF, vx_im_len = IM_LEN_DEF;   /* (gpu_phos.c ph_frame) */
+ #endif
+ #ifdef VX_EMUVR
+ static int fx_dith = 0;                             /* (EmuVR: no dither from the start - fx_apply sets it only later; the owner, 2026-11-27) */
+@@ -1095,7 +1105,7 @@ void retro_get_system_info (struct retro_system_info *i)
+ 	memset (i, 0, sizeof *i);
+ 	i->library_name = "Vectrex_EMU";
+ #ifdef VX_EMUVR
+-	i->library_version = "0.41";
++	i->library_version = "0.43";
+ #else
+ 	i->library_version = "1.1";                 /* (the RetroArch flavour's own line: libretro_port_plan.md 5.6) */
+ #endif
+@@ -3456,6 +3466,8 @@ static void lt_apply (void)                 /* (look.txt's keys over the options
+ {
+ 	vx_vr_k = lt_vrlift > 0.0f ? lt_vrlift : opt_vr_k_opt;
+ 	opt_trail_k = opt_trail_k0 = lt_trail > 0.0f ? lt_trail * (float) VX_TRAIL_DEF : opt_trail_k_opt;
++	vx_im_trail = lt_imtrail >= 0.0f ? lt_imtrail : IM_TRAIL_DEF; vx_im_glow = lt_imglow >= 0.0f ? lt_imglow : IM_GLOW_DEF;   /* (0.42) */
++	vx_im_len = lt_imlen >= 0.0f ? lt_imlen : IM_LEN_DEF;
+ }
+ static void lt_poll (void)                  /* (look.txt read again when its time or size changed) */
+ {
+@@ -3467,7 +3479,8 @@ static void lt_poll (void)                  /* (look.txt read again when its tim
+ 	if (t == seen_t && sz == seen_s && !(ok && now - t <= 2 && tries < 3)) return;   /* (unchanged - a change within the same
+ 	                                               second as the last read: read twice more) */
+ 	tries = t == seen_t && sz == seen_s ? tries + 1 : 0; seen_t = t; seen_s = sz;
+-	float vl = -1.0f, tb = -1.0f;
++	float vl = -1.0f, tb = -1.0f, im[3] = { -1.0f, -1.0f, -1.0f };   /* (0.42: imagertrail, imagerglow, imagertraillen) */
++	static const char *const IMK[3] = { "imagertrail", "imagerglow", "imagertraillen" };
+ 	FILE *f = ok ? fopen (p, "r") : NULL;
+ 	if (f) { char ln[1024], q[1024];
+ 		while (fgets (ln, sizeof ln, f)) {
+@@ -3491,14 +3504,18 @@ static void lt_poll (void)                  /* (look.txt read again when its tim
+ 						if (isv) { if (good && x >= 1.0 && x <= 4.0) vl = (float) x;
+ 							else { vl = -1.0f; fprintf (stderr, "[vectrex_emu] look.txt: vrlift \"%s\" not 1 - 4: the core option\n", v); } }
+ 						else { if (good && x >= 0.25 && x <= 6.0) tb = (float) x;
+-							else { tb = -1.0f; fprintf (stderr, "[vectrex_emu] look.txt: trailbright \"%s\" not 0.25 - 6: the core option\n", v); } } } }
++							else { tb = -1.0f; fprintf (stderr, "[vectrex_emu] look.txt: trailbright \"%s\" not 0.25 - 6: the core option\n", v); } } }
++					for (int k = 0; k < 3; k++) if (!strcmp (t, IMK[k])) { char *e; const double x = strtod (v, &e); const int good = e != v && (*e == 0 || *e == 'x' || *e == 'X');
++						if (good && x >= 0.0 && x <= 1.0) im[k] = (float) x;
++						else { im[k] = -1.0f; fprintf (stderr, "[vectrex_emu] look.txt: %s \"%s\" not 0 - 1: 1 (as 0.41)\n", IMK[k], v); } } }
+ 				if (!sep) break;
+ 				t = te + 1; } }
+ 		fclose (f); }
+-	if (vl != lt_vrlift || tb != lt_trail) {
+-		lt_vrlift = vl; lt_trail = tb; lt_apply ();
+-		fprintf (stderr, "[vectrex_emu] look.txt: vrlift %s, trailbright %s -> soft lift %.2f, trail %.2fx\n", vl > 0 ? "set" : "not set (the option)",
+-		         tb > 0 ? "set" : "not set (the option)", vx_vr_k, opt_trail_k / (float) VX_TRAIL_DEF); fflush (stderr); }
++	if (vl != lt_vrlift || tb != lt_trail || im[0] != lt_imtrail || im[1] != lt_imglow || im[2] != lt_imlen) {
++		lt_vrlift = vl; lt_trail = tb; lt_imtrail = im[0]; lt_imglow = im[1]; lt_imlen = im[2]; lt_apply ();
++		fprintf (stderr, "[vectrex_emu] look.txt: vrlift %s, trailbright %s -> soft lift %.2f, trail %.2fx; 3D Imager: imagertrail %.3f%s, imagerglow %.3f%s, imagertraillen %.3f%s\n",
++		         vl > 0 ? "set" : "not set (the option)", tb > 0 ? "set" : "not set (the option)", vx_vr_k, opt_trail_k / (float) VX_TRAIL_DEF,
++		         vx_im_trail, im[0] >= 0 ? "" : " (not set)", vx_im_glow, im[1] >= 0 ? "" : " (not set)", vx_im_len, im[2] >= 0 ? "" : " (not set)"); fflush (stderr); }
+ }
+ #endif
+ static void retro_run_one (void);
