@@ -2,6 +2,7 @@
 
 A detailed GCE Vectrex for EmuVR 1.0.13:
 - the console, its controller, cartridge and overlay sheets as 3D objects;
+- nine optional cartridge stands (5x5 to 10x10 carts);
 - the Vectrex_EMU emulator core;
 - the VectrexStereo mod.
 
@@ -11,8 +12,8 @@ A detailed GCE Vectrex for EmuVR 1.0.13:
 
 ## Features
 - **The console:** a CAD-modelled Vectrex with a phosphor screen, curved tube glass and a glossy bezel.
-- **Vectrex_EMU:** the emulator core, with a soft VR brightness lift and an adjustable phosphor afterglow.
-- **3D Imager in VR:** each eye sees its own picture, the disc's spin-up and motor hum included.
+- **Vectrex_EMU:** the emulator core (EmuVR build 0.43, see [`core/`](core/)), with a soft VR brightness lift and an adjustable phosphor afterglow.
+- **3D Imager in VR:** each eye sees its own picture, with crisp lines and an adjustable glow and trail. The colour disc spins up after power-on, starts where it last came to rest, and coasts down like a flywheel when the game stops: the motor hum keeps its pitch while its rhythm and volume slow.
 - **Overlay sheets** you can hold to the screen and take off, each with its scratches and its plastic glow.
 - **Controller bay:** a Vectrex taken from the list comes with its controller stored in the bay and plugged into port 1. The cable is laid on the shortest route.
 - **Wear and light:**
@@ -21,6 +22,7 @@ A detailed GCE Vectrex for EmuVR 1.0.13:
   - lamp highlights with proper shadows;
   - an optional live reflection in the screen glass.
 - **One settings page,** `UserData\VectrexStereo\look.txt`: every setting with its default, its range and its performance cost, plus a low-spec preset. See [docs/LOOK_KEYS.md](docs/LOOK_KEYS.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+- **Cartridge stands:** nine sizes from 25 to 100 carts, with rows that rise like stadium seating so every label stays visible; worn matte ABS like the console. See [Cartridge stands](#cartridge-stands-optional).
 - **Last Human,** an arena shooter for the Vectrex by Hugo Bokhorst, with its overlay.
 
 ## Gallery
