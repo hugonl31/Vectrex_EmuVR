@@ -5,7 +5,7 @@ A detailed GCE Vectrex for EmuVR 1.0.13:
 - the Vectrex_EMU emulator core;
 - the VectrexStereo mod.
 
-![The Vectrex console in a clean EmuVR 1.0.13 install](docs/img/vectrex_console.png)
+[![Web Wars on the Vectrex in EmuVR, the controller in front](docs/img/2b_web_wars_front.jpg)](docs/img/2b_web_wars_front.jpg)
 
 > Vectrex is a trademark of its owners. This project is not affiliated with or endorsed by GCE, Milton Bradley, Hasbro, Smith Engineering, EmuVR, MelonLoader or Libretro. Non-commercial. Users supply their own cartridge ROMs, labels and overlays and are responsible for having the right to use them. Third-party material will be removed on request.
 
@@ -22,6 +22,20 @@ A detailed GCE Vectrex for EmuVR 1.0.13:
   - an optional live reflection in the screen glass.
 - **One settings page,** `UserData\VectrexStereo\look.txt`: every setting with its default, its range and its performance cost, plus a low-spec preset. See [docs/LOOK_KEYS.md](docs/LOOK_KEYS.md) and [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 - **Last Human,** an arena shooter for the Vectrex by Hugo Bokhorst, with its overlay.
+
+## Gallery
+Screenshots from EmuVR 1.0.13 with this release, 4096 x 3072. Click a picture for the full size.
+
+<table>
+<tr><td width="50%"><a href="docs/img/1_off.jpg"><img src="docs/img/1_off.jpg" alt="The Vectrex switched off"></a><br><sub>Switched off, the controller stored in its bay</sub></td><td width="50%"><a href="docs/img/2_web_wars.jpg"><img src="docs/img/2_web_wars.jpg" alt="Web Wars in play"></a><br><sub>Web Wars, the controller out of the bay</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/3_clean_sweep.jpg"><img src="docs/img/3_clean_sweep.jpg" alt="Clean Sweep with its overlay"></a><br><sub>Clean Sweep with its overlay</sub></td><td width="50%"><a href="docs/img/3b_clean_sweep_close.jpg"><img src="docs/img/3b_clean_sweep_close.jpg" alt="Clean Sweep close-up"></a><br><sub>Overlay and phosphor close up</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/4_night_armor_attack.jpg"><img src="docs/img/4_night_armor_attack.jpg" alt="Armor Attack at night"></a><br><sub>Armor Attack at night, the screen as the only light</sub></td><td width="50%"><a href="docs/img/4b_night_front.jpg"><img src="docs/img/4b_night_front.jpg" alt="Armor Attack at night, front"></a><br><sub>The phosphor glow in the dark</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/5_stand_gce.jpg"><img src="docs/img/5_stand_gce.jpg" alt="The 5x5 cartridge stand with 25 GCE games"></a><br><sub>The 5x5 cartridge stand with 25 GCE games</sub></td><td width="50%"><a href="docs/img/5b_stand_with_console.jpg"><img src="docs/img/5b_stand_with_console.jpg" alt="The stand beside the console"></a><br><sub>The stand beside the console</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/7_close_cartridge.jpg"><img src="docs/img/7_close_cartridge.jpg" alt="A cartridge close up"></a><br><sub>The cartridge: label, satin plastic and wear</sub></td><td width="50%"><a href="docs/img/7b_close_cartridge_edge.jpg"><img src="docs/img/7b_close_cartridge_edge.jpg" alt="The cartridge edge and connector"></a><br><sub>The cartridge edge and connector</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/8_close_controller.jpg"><img src="docs/img/8_close_controller.jpg" alt="The controller close up"></a><br><sub>The controller: joystick, buttons, glossy and matte plastic</sub></td><td width="50%"><a href="docs/img/8b_close_controller_top.jpg"><img src="docs/img/8b_close_controller_top.jpg" alt="The controller from above"></a><br><sub>The controller from above</sub></td></tr>
+</table>
+
+<sub>Cartridge label and overlay art by Simon Quincey, shown with his permission (the art is not included in the release). Game titles are trademarks of their owners.</sub>
 
 ## Download
 The release zip `Vectrex_EmuVR_v1.0.0.zip` is under **Releases**. The repository holds the source and the documentation; the zip holds the files to install.
