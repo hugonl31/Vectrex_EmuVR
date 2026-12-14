@@ -39,6 +39,38 @@ Screenshots from EmuVR 1.0.13 with this release, 4096 x 3072. Click a picture fo
 
 <sub>Cartridge label and overlay art by Simon Quincey, shown with his permission (the art is not included in the release). Game titles are trademarks of their owners.</sub>
 
+## How the model was made
+Everything starts from one real Vectrex: the author's own European console from Milton Bradley. Click a picture for the full size.
+
+**1. Scan and measure.** The console was covered in reflective marker dots and 3D scanned. The scans cover the front, the top, one side and the screen, and they came out rough, with holes and bumps where the markers sat. So they served as a guide, next to photos taken square-on from a distance, an angle gauge and hand measurements, which went into dimensioned drawings.
+
+<table>
+<tr><td width="50%"><a href="docs/img/making/01_scanner_dots.jpg"><img src="docs/img/making/01_scanner_dots.jpg" alt="The real Vectrex covered in scanner dots"></a><br><sub>The real console with its marker dots, ready to scan</sub></td><td width="50%"><a href="docs/img/making/02_scan_body.jpg"><img src="docs/img/making/02_scan_body.jpg" alt="The raw 3D scan of the case"></a><br><sub>The raw scan of the case, 1.6 million triangles, nothing cleaned up</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/making/03_measuring.jpg"><img src="docs/img/making/03_measuring.jpg" alt="Measuring an angle on the back of the case"></a><br><sub>Reading an angle off the back of the case</sub></td><td width="50%"><a href="docs/img/making/04_drawing.jpg"><img src="docs/img/making/04_drawing.jpg" alt="Dimensioned drawing of the side"></a><br><sub>One of the dimensioned drawings, traced from photos and measurements</sub></td></tr>
+</table>
+
+**2. The screen: glass and phosphor.** A test grid on the real tube shows how it bends the picture, and the emulator copies that shape. The screen was scanned separately to find the curve of the glass. In the model the glass is a real, thick piece with the phosphor behind it, so the picture sits at the right depth in VR.
+
+<table>
+<tr><td width="50%"><a href="docs/img/making/05_tube_grid.jpg"><img src="docs/img/making/05_tube_grid.jpg" alt="A test grid on the real tube"></a><br><sub>A test grid on the real tube</sub></td><td width="50%"><a href="docs/img/making/06_tube_compared.jpg"><img src="docs/img/making/06_tube_compared.jpg" alt="The real tube next to the emulated one"></a><br><sub>The grid on the real tube, on an ideal tube and on the emulated one</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/making/07_scan_screen.jpg"><img src="docs/img/making/07_scan_screen.jpg" alt="The raw 3D scan of the screen"></a><br><sub>The raw scan of the screen</sub></td><td width="50%"><a href="docs/img/making/08_tube_section.jpg"><img src="docs/img/making/08_tube_section.jpg" alt="Cross-section of the glass and phosphor"></a><br><sub>Cross-section of the finished model, with its dimensions</sub></td></tr>
+</table>
+
+**3. The CAD model.** The case was rebuilt from scratch as exact planes and true radii instead of cleaning up the scan, then finished by hand in Fusion 360. Along the way it was checked against photos of the real console from the same camera position.
+
+<table>
+<tr><td width="50%"><a href="docs/img/making/09_fusion360.jpg"><img src="docs/img/making/09_fusion360.jpg" alt="The underside of the case in Fusion 360"></a><br><sub>Rounding the foot supports in Fusion 360</sub></td><td width="50%"><a href="docs/img/making/10_photo_vs_cad_bottom.jpg"><img src="docs/img/making/10_photo_vs_cad_bottom.jpg" alt="The real underside next to the CAD model"></a><br><sub>The real underside and the CAD model</sub></td></tr>
+<tr><td width="50%"><a href="docs/img/making/11_photo_vs_cad_back.jpg"><img src="docs/img/making/11_photo_vs_cad_back.jpg" alt="The real back next to the CAD model"></a><br><sub>The real back and the CAD model</sub></td><td width="50%"><a href="docs/img/making/12_photo_vs_cad_side.jpg"><img src="docs/img/making/12_photo_vs_cad_side.jpg" alt="The real side next to the CAD model"></a><br><sub>The real side and the CAD model</sub></td></tr>
+</table>
+
+**4. Plastic and wear.** Photos of the real console were marked to show which parts are glossy and which are grained. The last step was light wear: fine scratches and smudges that only show when light falls across the plastic.
+
+<table>
+<tr><td width="50%"><a href="docs/img/making/13_gloss_and_grit.jpg"><img src="docs/img/making/13_gloss_and_grit.jpg" alt="Photo marked with glossy and grained areas"></a><br><sub>Marked by hand: purple is glossy, red is grained</sub></td><td width="50%"><a href="docs/img/making/14_wear.jpg"><img src="docs/img/making/14_wear.jpg" alt="The case without and with wear"></a><br><sub>The case without and with wear, both brightened to make it visible</sub></td></tr>
+</table>
+
+<sub>Besides the author's own photos, Evan-Amos's public-domain Vectrex photos on Wikimedia Commons and US design patent D276,539 served as references.</sub>
+
 ## Download
 The release zip `Vectrex_EmuVR_v1.0.0.zip` is under **Releases**. The repository holds the source and the documentation; the zip holds the files to install.
 
