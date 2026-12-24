@@ -1,5 +1,5 @@
 diff --git a/libretro/gpu_phos.c b/libretro/gpu_phos.c
-index 4231019..7c5973a 100644
+index 88d0ba1..1353878 100644
 --- a/libretro/gpu_phos.c
 +++ b/libretro/gpu_phos.c
 @@ -40,6 +40,11 @@ static int ph_model (void) { static int rm = -2; if (rm == -2) { const char *z =
@@ -122,7 +122,7 @@ index 4231019..7c5973a 100644
  	PHQ (4); PHT (1);
  	/* the glow: down, across, up and down (glow_blur's Gaussian) */
 diff --git a/libretro/libretro_vx.c b/libretro/libretro_vx.c
-index b44c632..e8ab15a 100644
+index a161b8b..c9e938f 100644
 --- a/libretro/libretro_vx.c
 +++ b/libretro/libretro_vx.c
 @@ -294,6 +294,16 @@ static float vx_vr_k = 1.0f; static int g_u_vrk = -1;   /* (EmuVR: VR brightness
@@ -147,11 +147,11 @@ index b44c632..e8ab15a 100644
  	i->library_name = "Vectrex_EMU";
  #ifdef VX_EMUVR
 -	i->library_version = "0.41";
-+	i->library_version = "0.43";
++	i->library_version = "0.47";
  #else
  	i->library_version = "1.1";                 /* (the RetroArch flavour's own line: libretro_port_plan.md 5.6) */
  #endif
-@@ -3456,6 +3466,8 @@ static void lt_apply (void)                 /* (look.txt's keys over the options
+@@ -3470,6 +3480,8 @@ static void lt_apply (void)                 /* (look.txt's keys over the options
  {
  	vx_vr_k = lt_vrlift > 0.0f ? lt_vrlift : opt_vr_k_opt;
  	opt_trail_k = opt_trail_k0 = lt_trail > 0.0f ? lt_trail * (float) VX_TRAIL_DEF : opt_trail_k_opt;
@@ -160,7 +160,7 @@ index b44c632..e8ab15a 100644
  }
  static void lt_poll (void)                  /* (look.txt read again when its time or size changed) */
  {
-@@ -3467,7 +3479,8 @@ static void lt_poll (void)                  /* (look.txt read again when its tim
+@@ -3481,7 +3493,8 @@ static void lt_poll (void)                  /* (look.txt read again when its tim
  	if (t == seen_t && sz == seen_s && !(ok && now - t <= 2 && tries < 3)) return;   /* (unchanged - a change within the same
  	                                               second as the last read: read twice more) */
  	tries = t == seen_t && sz == seen_s ? tries + 1 : 0; seen_t = t; seen_s = sz;
@@ -170,7 +170,7 @@ index b44c632..e8ab15a 100644
  	FILE *f = ok ? fopen (p, "r") : NULL;
  	if (f) { char ln[1024], q[1024];
  		while (fgets (ln, sizeof ln, f)) {
-@@ -3491,14 +3504,18 @@ static void lt_poll (void)                  /* (look.txt read again when its tim
+@@ -3505,14 +3518,18 @@ static void lt_poll (void)                  /* (look.txt read again when its tim
  						if (isv) { if (good && x >= 1.0 && x <= 4.0) vl = (float) x;
  							else { vl = -1.0f; fprintf (stderr, "[vectrex_emu] look.txt: vrlift \"%s\" not 1 - 4: the core option\n", v); } }
  						else { if (good && x >= 0.25 && x <= 6.0) tb = (float) x;

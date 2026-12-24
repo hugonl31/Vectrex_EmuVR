@@ -1,4 +1,4 @@
-Vectrex for EmuVR (Vectrex_EmuVR v1.0.0) - THIRD-PARTY NOTICES AND CREDITS
+Vectrex for EmuVR (Vectrex_EmuVR v1.0.1) - THIRD-PARTY NOTICES AND CREDITS
 ==========================================================================
 
 TRADEMARKS
@@ -11,7 +11,8 @@ THE VECTREX BIOS  (RetroArch\system\vectrex_emu\bios.bin, 8192 bytes, md5 ab082f
   The Vectrex BIOS (with Mine Storm): Smith Engineering allows it to be copied freely for non-commercial use.
 
 THE VECTREX_EMU CORE  (RetroArch\cores\vectrex_emu_libretro.dll)
-  Vectrex_EMU core (EmuVR build 0.41) (c) 2026 Hugo Bokhorst, GPL-3.0, source: https://github.com/hugonl31/Vectrex_EMU/tree/v1.9.9
+  Vectrex_EMU core (EmuVR build 0.47) (c) 2026 Hugo Bokhorst, GPL-3.0, source: https://github.com/hugonl31/Vectrex_EMU/tree/v2.0.8
+  plus the build 0.47 patch (the 3D Imager keys and the version number): https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.1/core
   Free software under the GNU General Public License v3 (LICENSE.txt; the project's own copy:
   licenses\Vectrex_EMU_LICENSE.md), the license of the vecx emulator it is built on.
   Credits (from Vectrex_EMU's "Credits and license"):
@@ -60,7 +61,7 @@ THE VECTREX_EMU CORE  (RetroArch\cores\vectrex_emu_libretro.dll)
 
 THE VECTREXSTEREO MOD  (Mods\VectrexStereo.dll) AND ITS SHADERS  (compiled in UserData\VectrexStereo\*.bundle)
   By Hugo Bokhorst, GNU GPL v3 (LICENSE.txt). Uses MelonLoader and Harmony at run time (not included).
-  Source: https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.0/mod (the shaders: mod/shaders). Several shaders and
+  Source: https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.1/mod (the shaders: mod/shaders). Several shaders and
   parts of the mod are ported from the author's Vectrex_EMU renderer (GPL-3.0).
   VxDeferredShading (in vectrexwear.bundle) is a modified copy of Unity 2018.4's built-in shader
   Internal-DeferredShading: "Unity built-in shader source. Copyright (c) 2016 Unity Technologies. MIT license".
@@ -80,7 +81,7 @@ THE MODELS AND THEIR DATA  (Custom\UGC\; in UserData\VectrexStereo\: the wear te
   - The controller's printed top and the cartridge shell textures come from the author's 2022 Vectrex model.
   - The cartridge and overlay-sheet models' preview pictures (thumbnails) show GCE's Mine Storm label and overlay art.
 
-LAST HUMAN  (Games\Vectrex\Last Human.bin, 65536 bytes, md5 336c3572d42db9fc8b287496f3cbf930;
+LAST HUMAN v1.5.2  (Games\Vectrex\Last Human.bin, 65536 bytes, md5 fa1debc53be12a66f2ab2b798c8d3e83;
             its overlay Games\Vectrex Overlay\Last Human.bin and its label Custom\Labels\Vectrex Overlay\Last Human.png -
             the same PNG, the author's own design)
   Last Human - an arena shooter for the Vectrex (64 KB, two arenas, 70 levels). (c) Hugo Bokhorst, included with the
