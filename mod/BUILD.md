@@ -1,6 +1,6 @@
 # Building the VectrexStereo mod
 
-`src/` is the complete source of `Mods\VectrexStereo.dll` 0.41.5 (md5 `ba285e7bdf98c0f7c11b41d246b1210c`). It was released in Vectrex_EmuVR v1.0.0; v1.0.1 ships the same file, unchanged. The source:
+`src/` is the complete source of `Mods\VectrexStereo.dll` 0.41.5 (md5 `ba285e7bdf98c0f7c11b41d246b1210c`). It was released in Vectrex_EmuVR v1.0.0; v1.0.1 and v1.0.2 ship the same file, unchanged. The source:
 - all 34 `.cs` files compiled into it;
 - this includes the test and diagnostic classes (VectrexCadTest, VectrexOverlayTest, VectrexLightSurvey, VectrexPostProbe). They are compiled in but stay idle unless their trigger files exist in UserData.
 

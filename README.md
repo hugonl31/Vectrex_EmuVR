@@ -1,4 +1,4 @@
-# Vectrex for EmuVR (Vectrex_EmuVR v1.0.1)
+# Vectrex for EmuVR (Vectrex_EmuVR v1.0.2)
 
 A detailed GCE Vectrex for EmuVR 1.0.13:
 - the console, its controller, cartridge and overlay sheets as 3D objects;
@@ -12,7 +12,7 @@ A detailed GCE Vectrex for EmuVR 1.0.13:
 
 ## Features
 - **The console:** a CAD-modelled Vectrex with a phosphor screen, curved tube glass and a glossy bezel.
-- **Vectrex_EMU:** the emulator core (EmuVR build 0.47, see [`core/`](core/)), with a soft VR brightness lift and an adjustable phosphor afterglow.
+- **Vectrex_EMU:** the emulator core (EmuVR build 0.48, see [`core/`](core/)), with a soft VR brightness lift and an adjustable phosphor afterglow.
 - **3D Imager in VR:** each eye sees its own picture, with crisp lines and an adjustable glow and trail. The colour disc spins up after power-on, starts where it last came to rest, and coasts down like a flywheel when the game stops: the motor hum keeps its pitch while its rhythm and volume slow.
 - **Overlay sheets** you can hold to the screen and take off, each with its scratches and its plastic glow.
 - **Controller bay:** a Vectrex taken from the list comes with its controller stored in the bay and plugged into port 1. The cable is laid on the shortest route.
@@ -74,7 +74,7 @@ Everything starts from one real Vectrex: the author's own European console from 
 <sub>Besides the author's own photos, Evan-Amos's public-domain Vectrex photos on Wikimedia Commons and US design patent D276,539 served as references.</sub>
 
 ## Download
-The release zip `Vectrex_EmuVR_v1.0.1.zip` is under **Releases**. The repository holds the source and the documentation; the zip holds the files to install.
+The release zip `Vectrex_EmuVR_v1.0.2.zip` is under **Releases**. The repository holds the source and the documentation; the zip holds the files to install.
 
 ## What is included (in the zip)
 | path in EmuVR | what |
@@ -119,24 +119,31 @@ The release zip `Vectrex_EmuVR_v1.0.1.zip` is under **Releases**. The repository
 5. Put your games and overlays in place and run Game Scanner. Check that the Vectrex folder uses the core `vectrex_emu_libretro` and the overlay folder the media "Vectrex Overlay".
 6. Start EmuVR. Take "Vectrex" from the systems list: its controller comes stored in the bay and plugged in. Insert a cartridge and switch the console on with its power switch; hold an overlay to the screen to put it on.
 
-## Upgrade from v1.0.0
-New in v1.0.1: the emulator core is build 0.47 (was 0.43) and Last Human is v1.5.2. The mod, its settings, the models and the cartridge stands are the same files as in v1.0.0.
+<a id="upgrade-from-v100"></a>
+
+## Upgrade from an older version
+New in v1.0.2: the emulator core is build 0.48 (was 0.47).
+- No more blue patches where lines cross or meet: every line keeps its white core and its blue edge.
+
+New since v1.0.0 (these came with v1.0.1):
 - Game Scanner finds your Vectrex games and overlays. v1.0.0 lacked a small file it needs for that: `RetroArch\info\vectrex_emu_libretro.info`.
 - The whole picture shows on 1080p and 1440p monitors too. With v1.0.0 the top of the picture was missing there.
 - Small missing bits of lines and letters are drawn as on a real Vectrex.
 - UVMC2 games: Tensor Valley finds its 3D models, and games save back to their SD card folder more reliably.
-- Last Human: the level label is clear of the time bar, and score and lives sit in the middle of the overlay's boxes.
+- Last Human v1.5.2: the level label is clear of the time bar, and score and lives sit in the middle of the overlay's boxes.
+
+The mod, the models and the cartridge stands are the same files as in v1.0.0 and v1.0.1.
 
 To upgrade:
 1. Close EmuVR and Game Scanner. Do not start them before step 4 is done.
-2. Unpack the v1.0.1 zip into a new folder of its own.
-3. Run `uninstall.bat` from the new folder. It takes v1.0.0 out. (`install.bat` alone stops and asks for this.)
-4. Run `install.bat` from the same folder. It puts v1.0.1 in.
-5. Run Game Scanner and click "Scan Games for EmuVR": it now finds your games in `Games\Vectrex` and your overlays. Then start EmuVR.
+2. Unpack the v1.0.2 zip into a new folder of its own.
+3. Run `uninstall.bat` from the new folder. It takes the old version out. (`install.bat` alone stops and asks for this.)
+4. Run `install.bat` from the same folder. It puts v1.0.2 in.
+5. Run Game Scanner and click "Scan Games for EmuVR": it finds your games in `Games\Vectrex` and your overlays. Then start EmuVR.
 
 Your saves (Last Human's high scores and calibration too), your other games, overlays and labels, and a look.txt you edited all stay. A look.txt you never edited is replaced by the new one.
 
-If you had your own `Last Human.bin` before you installed v1.0.0, it is still kept. To get v1.5.2, copy `files\Games\Vectrex\Last Human.bin` from the unpacked zip over it.
+If you had your own `Last Human.bin` before you first installed this package, it is still kept. To get v1.5.2, copy `files\Games\Vectrex\Last Human.bin` from the unpacked zip over it.
 
 ## Cartridge stands (optional)
 
@@ -165,7 +172,7 @@ Close EmuVR and run `uninstall.bat` (or `uninstall.bat "D:\EmuVR"`). It:
   - Or, in PowerShell in the unpacked folder: `Get-ChildItem -Recurse | Unblock-File`.
   - Always start `install.bat` / `uninstall.bat`, not `install.ps1`: they run it with the right settings.
 - **Game Scanner finds no Vectrex games:**
-  - `RetroArch\info\vectrex_emu_libretro.info` must be there: Game Scanner reads from it which files are games. v1.0.0 did not install it: [upgrade to v1.0.1](#upgrade-from-v100) and scan again.
+  - `RetroArch\info\vectrex_emu_libretro.info` must be there: Game Scanner reads from it which files are games. v1.0.0 did not install it: [upgrade](#upgrade-from-an-older-version) and scan again.
   - The games must be `.bin`, `.vec`, `.gam` or `.um2` files in `Games\Vectrex\`.
   - In Game Scanner the Vectrex folder must use the core `vectrex_emu_libretro`.
 - **The console shows no picture:**
@@ -173,7 +180,7 @@ Close EmuVR and run `uninstall.bat` (or `uninstall.bat "D:\EmuVR"`). It:
   - In Game Scanner the Vectrex folder must use the core `vectrex_emu_libretro` (not `vecx_libretro`); scan again.
   - `RetroArch\system\vectrex_emu\bios.bin` must be there (the install adds it if you had none).
   - `RetroArch\cores\vectrex_emu_libretro.dll` must be there (run `install.bat` again if it is not).
-- **The top of the picture is missing:** the game window is taller than your monitor. `Games\Vectrex\emuvr_override_custom.cfg` must have the line `video_scale = "1"`. v1.0.1 installs this file when you have none; a file of your own is kept, so add the line there yourself. With the core option "Picture size" at 2x the window is 1481 pixels tall, so it needs a monitor with more rows than that.
+- **The top of the picture is missing:** the game window is taller than your monitor. `Games\Vectrex\emuvr_override_custom.cfg` must have the line `video_scale = "1"`. The install adds this file when you have none (since v1.0.1); a file of your own is kept, so add the line there yourself. With the core option "Picture size" at 2x the window is 1481 pixels tall, so it needs a monitor with more rows than that.
 - **An overlay does not show:**
   - It needs its label too: the same PNG as `Custom\Labels\Vectrex Overlay\<name>.png`.
   - The overlay's name must be the game's: `Games\Vectrex Overlay\Mine Storm.bin` goes with `Games\Vectrex\Mine Storm.bin`.
@@ -194,9 +201,9 @@ Close EmuVR and run `uninstall.bat` (or `uninstall.bat "D:\EmuVR"`). It:
 ## Source and building
 | part | source | licence |
 |---|---|---|
-| the mod `VectrexStereo.dll` | [`mod/src/`](mod/src/); build: [`mod/BUILD.md`](mod/BUILD.md). https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.1/mod | GPL-3.0 |
+| the mod `VectrexStereo.dll` | [`mod/src/`](mod/src/); build: [`mod/BUILD.md`](mod/BUILD.md). https://github.com/hugonl31/Vectrex_EmuVR/tree/v1.0.2/mod | GPL-3.0 |
 | the shaders of the two bundles (source here, compiled in the bundles) | [`mod/shaders/`](mod/shaders/) | GPL-3.0 (VxDeferredShading also Unity's MIT licence) |
-| the core `vectrex_emu_libretro.dll` (EmuVR build 0.47) | https://github.com/hugonl31/Vectrex_EMU/tree/v2.0.8 plus [`core/`](core/) (the 0.47 patch: the 3D Imager keys and the version number) | GPL-3.0 |
+| the core `vectrex_emu_libretro.dll` (EmuVR build 0.48) | https://github.com/hugonl31/Vectrex_EMU/tree/v2.1.0 plus [`core/`](core/) (the 0.48 patch: the 3D Imager keys and the version number) | GPL-3.0 |
 | models (UGCs, the cartridge stands included) and their textures, the wear textures in vectrexwear.bundle, vxreflocc.bin, the motor sound, look.txt | (made in CAD; the files are in the release) | CC BY-NC 4.0 |
 
 ## Licences

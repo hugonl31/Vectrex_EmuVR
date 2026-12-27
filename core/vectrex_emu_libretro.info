@@ -5,7 +5,7 @@ supported_extensions = "bin|vec|gam|um2|uvp"
 corename = "Vectrex_EMU"
 license = "GPLv3"
 permissions = ""
-display_version = "0.47"
+display_version = "0.48"
 categories = "Emulator"
 
 # Hardware Information
